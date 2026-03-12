@@ -1,0 +1,3 @@
+Wage: R$1500
+Expenses: R$500
+Leftover: R$1000
