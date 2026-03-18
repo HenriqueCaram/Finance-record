@@ -82,24 +82,24 @@ def registers(user):
         expenses = int(input('Type the expense: '))
         wage = 0
     
-    lable()
-    
-    print('Are there any more expenses?')
-    print('1 - Yes')
-    print('2 - No')
-    option = input('Choose: ')
-
-    while option == '1':
-        expenses += int(input('Type the expense: '))
         lable()
-        
+    
         print('Are there any more expenses?')
         print('1 - Yes')
         print('2 - No')
         option = input('Choose: ')
-        
-        if option == '2': 
-            print('Registering...')
+
+        while option == '1':
+            expenses += int(input('Type the expense: '))
+            lable()
+            
+            print('Are there any more expenses?')
+            print('1 - Yes')
+            print('2 - No')
+            option = input('Choose: ')
+            
+            if option == '2': 
+                print('Registering...')
         
     leftover = wage - expenses
 
@@ -155,7 +155,7 @@ def edit_register(user):
         print("Invalid number!")
 
 def show_registers(user):
-    user_path = os.path.join(BASE_FOLDER, user, 'registry.txt')
+    user_path = os.path.join(BASE_FOLDER, user, 'register.txt')
     
     if os.path.exists(user_path):
         with open(user_path, 'r') as file:

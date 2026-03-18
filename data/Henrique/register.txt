@@ -1,3 +1,10 @@
-Wage: R$1500
-Expenses: R$500
-Leftover: R$1000
+Tue Mar 17 21:12:24 2026
+Wage: R$ 3000
+Expenses: R$ 0
+Leftover: R$ 3000
+-------------------------------
+Tue Mar 17 21:12:24 2026
+Wage: R$ 0
+Expenses: R$ 1000
+Leftover: R$ -1000
+-------------------------------
