@@ -1,11 +1,13 @@
 import os
 import json
 import hashlib
+from datetime import datetime
 
 BASE_FOLDER = 'data'
 os.makedirs(BASE_FOLDER, exist_ok=True)
 
 users = {}
+now = datetime.now()
 
 def hash_gen(password):
     return hashlib.sha256(password.encode()).hexdigest()
@@ -24,12 +26,22 @@ def load_users():
 
 def register():
     user = input('New user: ')
+    user = user.lower()
     
     if user in users:
         print('User already exists!')
         return
 
     password = input('New password: ')
+    password_confirmation = input('Confirm password: ')
+
+    if password != password_confirmation:
+        print('Passwords do not match!')
+        return
+    else:
+        print('Passwords match!')
+        print('Registering...')
+        print('Please wait...')
 
     users[user] = hash_gen(password)
     save_users()
@@ -50,10 +62,45 @@ def login():
     else:
         print('\nUser or password incorrect!')
 
-def registers(user):
-    wage = int(input('Type the wage: '))
-    expenses = int(input('Type the total expenses: '))
+def lable():
+    print('How do you categorize your expense?')
+    print('1 - Fixed')
+    print('2 - Variable')
+    print('3 - Investment')
+    input('Choose: ')
 
+def registers(user):
+
+    print('1 - Register wage')
+    print('2 - Register expenses')
+    option = input('Choose: ')
+
+    if option == '1':
+        wage = int(input('Type the wage: '))
+        expenses = 0
+    if option == '2':
+        expenses = int(input('Type the expense: '))
+        wage = 0
+    
+    lable()
+    
+    print('Are there any more expenses?')
+    print('1 - Yes')
+    print('2 - No')
+    option = input('Choose: ')
+
+    while option == '1':
+        expenses += int(input('Type the expense: '))
+        lable()
+        
+        print('Are there any more expenses?')
+        print('1 - Yes')
+        print('2 - No')
+        option = input('Choose: ')
+        
+        if option == '2': 
+            print('Registering...')
+        
     leftover = wage - expenses
 
     print(f'\nYour wage minus the monthly expenses result on a leftover of: R${leftover}.')
@@ -61,20 +108,61 @@ def registers(user):
     file_path = os.path.join(BASE_FOLDER, user, "register.txt")
 
     with open(file_path, "a") as file:
-        file.write('Wage: R$' + str(wage) + '\n')
-        file.write('Expenses: R$' + str(expenses) + '\n')
-        file.write('Leftover: R$' + str(leftover) + '\n')
+        file.write(f'{now.strftime("%c")}\n')
+        file.write(f'Wage: R$ {str(wage)}\n')
+        file.write(f'Expenses: R$ {str(expenses)}\n')
+        file.write(f'Leftover: R$ {str(leftover)}\n')
+        file.write('-------------------------------\n')
 
     print(f"\nRegistered for {user} successfully!")
 
+def delete_register(user):
+    print('Wich number do you want to delete?')
+    num = int(input('Choose: '))
+
+    file_path = os.path.join(BASE_FOLDER, user, "register.txt")
+
+    with open(file_path, "r") as file:
+        lines = file.readlines()
+
+    if 1 <= num <= len(lines):
+        del lines[num - 1]
+        with open(file_path, "w") as file:
+            file.writelines(lines)
+        print(f"Register {num} deleted successfully!")
+
+    else:
+        print("Invalid number!")
+
+def edit_register(user):
+    print('Wich number do you want to edit?')
+    num = int(input('Choose: '))
+
+    file_path = os.path.join(BASE_FOLDER, user, "register.txt")
+
+    with open(file_path, "r") as file:
+        lines = file.readlines()
+
+    if 1 <= num <= len(lines):
+        new_content = input("Enter the new content: ")
+        lines[num - 1] = new_content + "\n"
+        with open(file_path, "w") as file:
+            file.writelines(lines)
+
+        print(f"Register {num} edited successfully!")
+
+    else:
+        print("Invalid number!")
+
 def show_registers(user):
     user_path = os.path.join(BASE_FOLDER, user, 'registry.txt')
-
+    
     if os.path.exists(user_path):
         with open(user_path, 'r') as file:
             content = file.read()
             print('Here are your registers:')
-            print('\n' + content)
+            for index, line in enumerate(content.splitlines()):
+                print(f'{index + 1} - {line}')
     else:
         print('No registers found...')
 
@@ -85,6 +173,8 @@ def user_menu(user):
         print('1 - Register wage and expenses')
         print('2 - Show register')
         print('3 - Logout')
+        print('4 - Delete register')
+        print('5 - Edit register')
 
         user_option = input('\nChoose: ')
 
@@ -95,6 +185,10 @@ def user_menu(user):
         elif user_option == '3':
             print('\nLogging out...')
             break
+        elif user_option == '4':
+            delete_register(user)
+        elif user_option == '5':
+            edit_register(user)
         else:
             print('Invalid option.')
 
