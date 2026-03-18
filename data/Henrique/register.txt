@@ -1,10 +1,13 @@
-Tue Mar 17 21:12:24 2026
-Wage: R$ 3000
-Expenses: R$ 0
-Leftover: R$ 3000
 -------------------------------
-Tue Mar 17 21:12:24 2026
-Wage: R$ 0
-Expenses: R$ 1000
-Leftover: R$ -1000
+Wed Mar 18 20:46:04 2026
+Wage: R$ 10000
+Expense (Investment): R$ 2000
+Expense (Variable): R$ 200
+Expense (Fixed): R$ 500
+Total Expenses: R$ 2700
+Leftover: R$ 7300
+Spending Limiter: R$ 4900
+Budget Goal: R$ 50000
+Total Saved: R$ 7300
+Remaining to Goal: R$ 42700
 -------------------------------
